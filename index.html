@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3: Forces and Momentum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f8fafc;
+        }
+        
+        .timer-accent { 
+            font-family: 'JetBrains Mono', monospace; 
+        }
+
+        .question-box {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-box:focus-within {
+            border-color: #6366f1;
+            box-shadow: 0 4px 20px -2px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 80px;
+        }
+
+        .solution-block {
+            display: none;
+        }
+
+        .submitted .solution-block {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-slate-900 pb-20">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-lg font-extrabold tracking-tight text-slate-800">Unit 3: Forces and Momentum End of Unit Test</h1>
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-widest text-balance">Forces, Newton's Laws & Momentum</p>
+            </div>
+            <div id="timer-pill" class="flex items-center gap-3 bg-slate-900 px-4 py-2 rounded-full text-white shadow-lg shadow-slate-200 transition-all duration-500">
+                <span class="text-[10px] uppercase font-black text-slate-400">Time Left</span>
+                <span id="timer" class="timer-accent text-xl font-bold">30:00</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto mt-8 px-6">
+        
+        <!-- Grade Boundary Info -->
+        <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-2xl mb-10 flex gap-4 items-start shadow-sm">
+            <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div>
+                <p class="text-indigo-900 text-sm leading-relaxed">
+                    <strong>Instructions:</strong> Total Marks: 20. Show all relevant formulas and steps in your working. 
+                </p>
+                <p class="text-indigo-800 text-[11px] mt-1 font-semibold">
+                    Grade Boundaries: A* / IB 7 (>75%) | A / IB 6 (65-75%) | B / IB 5 (55-65%) | C / IB 4 (45-55%) | D / IB 3 (35-45%) | E / IB 2 (15-35%) | U / IB 1 (<15%)
+                </p>
+            </div>
+        </div>
+
+        <form id="exam-form" class="space-y-12">
+            
+            <!-- Question 1 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 1</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Newton’s First and Second Laws in Aviation</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    A passenger aircraft of mass 7.5 &times; 10<sup>4</sup> kg accelerates uniformly along a runway from rest to 72 m s<sup>-1</sup> in 24 s.
+                </p>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Calculate the acceleration of the aircraft. (1 mark)</p>
+                        <textarea id="ans-q1a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your working and final answer..."></textarea>
+                        <div id="fb-q1a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) Determine the resultant force acting on the aircraft during take-off. (2 marks)</p>
+                        <textarea id="ans-q1b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your working and final answer..."></textarea>
+                        <div id="fb-q1b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">c) Explain, using Newton’s First Law, why passengers feel pushed back into their seats during take-off. (1 mark)</p>
+                        <textarea id="ans-q1c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your explanation..."></textarea>
+                        <div id="fb-q1c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 2</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Translational Equilibrium in Construction</h2>
+                <div class="flex flex-col md:flex-row gap-6 mb-6">
+                    <div class="flex-1">
+                        <p class="text-slate-700 mb-4 leading-relaxed">
+                            A 1200 N sign is suspended at rest by two identical cables. Each cable makes an angle of 35&deg; to the horizontal.
+                        </p>
+                    </div>
+                    <div class="flex-none flex justify-center items-center">
+                        <svg class="bg-slate-50 border border-slate-200 rounded-2xl" width="240" height="150" viewBox="0 0 240 150">
+                            <!-- Ceiling Support -->
+                            <line x1="30" y1="30" x2="210" y2="30" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+                            <line x1="30" y1="30" x2="210" y2="30" stroke="#e2e8f0" stroke-width="4" stroke-dasharray="4 4" />
+
+                            <!-- Horizontal Reference Line -->
+                            <line x1="40" y1="100" x2="200" y2="100" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3" />
+
+                            <!-- Junction Point -->
+                            <circle cx="120" y="100" r="5" fill="#4f46e5" />
+                            <text x="120" y="115" font-size="10" font-family="sans-serif" fill="#64748b" text-anchor="middle" font-weight="bold">Sign Connection</text>
+
+                            <!-- Left Cable (Tension T) -->
+                            <line x1="120" y1="100" x2="50" y2="51" stroke="#4f46e5" stroke-width="2.5" />
+                            <!-- Right Cable (Tension T) -->
+                            <line x1="120" y1="100" x2="190" y2="51" stroke="#4f46e5" stroke-width="2.5" />
+
+                            <!-- Weight Vector (W) -->
+                            <line x1="120" y1="100" x2="120" y2="140" stroke="#ef4444" stroke-width="2.5" />
+                            <polygon points="116,134 120,142 124,134" fill="#ef4444" />
+                            <text x="130" y="135" font-size="10" font-weight="bold" fill="#ef4444">W = 1200 N</text>
+
+                            <!-- Left Angle Arc -->
+                            <path d="M 85 100 A 35 35 0 0 1 91 80" fill="none" stroke="#64748b" stroke-width="1.5" />
+                            <text x="75" y="93" font-size="9" fill="#64748b" font-weight="600">35&deg;</text>
+
+                            <!-- Right Angle Arc -->
+                            <path d="M 155 100 A 35 35 0 0 0 149 80" fill="none" stroke="#64748b" stroke-width="1.5" />
+                            <text x="151" y="93" font-size="9" fill="#64748b" font-weight="600">35&deg;</text>
+
+                            <!-- Tension labels -->
+                            <text x="70" y="65" font-size="11" font-weight="bold" fill="#4f46e5">T</text>
+                            <text x="162" y="65" font-size="11" font-weight="bold" fill="#4f46e5">T</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Explain what is meant by translational equilibrium. (1 mark)</p>
+                        <textarea id="ans-q2a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your explanation..."></textarea>
+                        <div id="fb-q2a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) Calculate the tension in each cable. (2 marks)</p>
+                        <textarea id="ans-q2b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your working and final answer..."></textarea>
+                        <div id="fb-q2b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">c) State why the horizontal components of tension must be equal. (1 mark)</p>
+                        <textarea id="ans-q2c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your explanation..."></textarea>
+                        <div id="fb-q2c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 3</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Conservation of Momentum in Sport</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    A 0.45 kg football travelling at 18 m s<sup>-1</sup> strikes a stationary goalkeeper’s glove and rebounds in the opposite direction at 6.0 m s<sup>-1</sup>.
+                </p>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Calculate the change in momentum of the football. (2 marks)</p>
+                        <textarea id="ans-q3a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your working and final answer..."></textarea>
+                        <div id="fb-q3a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) State the direction of the change in momentum. (1 mark)</p>
+                        <textarea id="ans-q3b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Direction..."></textarea>
+                        <div id="fb-q3b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">c) Explain why the goalkeeper experiences a force during the collision. (1 mark)</p>
+                        <textarea id="ans-q3c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your explanation..."></textarea>
+                        <div id="fb-q3c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 4</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Rate of Change of Momentum in Rocket Launches</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    A rocket ejects exhaust gases vertically downward at a rate of 250 kg s<sup>-1</sup>. The gases leave the rocket at a speed of 1800 m s<sup>-1</sup>.
+                </p>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Calculate the rate of change of momentum of the exhaust gases. (2 marks)</p>
+                        <textarea id="ans-q4a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your working and final answer..."></textarea>
+                        <div id="fb-q4a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) State the magnitude of the thrust acting on the rocket. (1 mark)</p>
+                        <textarea id="ans-q4b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Thrust magnitude..."></textarea>
+                        <div id="fb-q4b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">c) Explain why the rocket accelerates upwards. (1 mark)</p>
+                        <textarea id="ans-q4c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your explanation..."></textarea>
+                        <div id="fb-q4c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-indigo-600 uppercase">Question 5</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Momentum and Car Safety</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    A car of mass 1400 kg travelling at 22 m s<sup>-1</sup> comes to rest in a collision. In one design, the collision time is 0.050 s. In an improved design with crumple zones, the collision time increases to 0.20 s.
+                </p>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">a) Calculate the change in momentum of the car. (1 mark)</p>
+                        <textarea id="ans-q5a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your working and final answer..."></textarea>
+                        <div id="fb-q5a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">b) Calculate the average impact force for the original design. (1 mark)</p>
+                        <textarea id="ans-q5b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your working and final answer..."></textarea>
+                        <div id="fb-q5b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">c) Calculate the average impact force for the improved design. (1 mark)</p>
+                        <textarea id="ans-q5c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your working and final answer..."></textarea>
+                        <div id="fb-q5c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold text-sm">d) Explain how crumple zones improve passenger safety. (1 mark)</p>
+                        <textarea id="ans-q5d" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="Your explanation..."></textarea>
+                        <div id="fb-q5d" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="button" id="submit-btn" class="w-full py-6 bg-slate-900 text-white rounded-2xl font-bold text-lg hover:bg-black transition-all shadow-xl shadow-slate-200 active:scale-[0.98]">
+                Finalize and Submit Assessment
+            </button>
+        </form>
+
+        <!-- Official Results Section -->
+        <div id="results-card" class="hidden mt-20 p-10 bg-white border-2 border-slate-900 rounded-[2.5rem] shadow-2xl transition-all scale-95 opacity-0">
+            <h2 class="text-4xl font-black mb-8 text-center tracking-tighter italic uppercase text-slate-800">Final Marksheet</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 text-center">
+                    <div class="text-xs font-black text-slate-400 uppercase mb-2">Marks Awarded</div>
+                    <div id="score-raw" class="text-5xl font-black">0/20</div>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 text-center">
+                    <div class="text-xs font-black text-slate-400 uppercase mb-2 text-balance">Success Rate</div>
+                    <div id="score-perc" class="text-5xl font-black text-indigo-600">0%</div>
+                </div>
+                <div class="p-6 bg-slate-900 rounded-3xl text-center text-white">
+                    <div class="text-xs font-black text-slate-400 uppercase mb-2">Awarded Grade</div>
+                    <div id="score-grade" class="text-4xl font-black">U</div>
+                </div>
+            </div>
+            <div id="grade-comment" class="p-6 bg-indigo-50 rounded-3xl text-indigo-900 font-bold italic text-center"></div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Timer Logic ---
+        let timeInSeconds = 30 * 60;
+        const timerEl = document.getElementById('timer');
+        const timerPill = document.getElementById('timer-pill');
+        
+        const timerInterval = setInterval(() => {
+            const mins = Math.floor(timeInSeconds / 60);
+            const secs = timeInSeconds % 60;
+            timerEl.innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
+            if (timeInSeconds <= 300) {
+                timerPill.classList.replace('bg-slate-900', 'bg-red-600');
+                timerPill.classList.add('animate-pulse');
+            }
+            if (timeInSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam();
+            }
+            timeInSeconds--;
+        }, 1000);
+
+        // --- Sophisticated Keyword-Based Marking Logic ---
+        const markingScheme = [
+            // Q1
+            { 
+                id: 'ans-q1a', 
+                fb: 'fb-q1a', 
+                marks: 1, 
+                keywords: [['3', '3.0', '3.00', '72/24', '72 / 24']], 
+                sol: "<b>Solution:</b><br>Acceleration (a) = (v - u) / t<br>a = (72 - 0) / 24 = 3.0 m s<sup>-2</sup>." 
+            },
+            { 
+                id: 'ans-q1b', 
+                fb: 'fb-q1b', 
+                marks: 2, 
+                keywords: [['2.25', '225000', '225,000', '2.3', '2.25 x 10^5', '2.25x10^5', '2.25e5']], 
+                sol: "<b>Solution:</b><br>Resultant Force (F) = m &times; a<br>F = (7.5 &times; 10<sup>4</sup> kg) &times; 3.0 m s<sup>-2</sup> = 2.25 &times; 10<sup>5</sup> N (or 225,000 N)." 
+            },
+            { 
+                id: 'ans-q1c', 
+                fb: 'fb-q1c', 
+                marks: 1, 
+                keywords: [['inertia', 'remain at rest', 'resists change', 'accelerates forward', 'first law', 'newton\'s first']], 
+                sol: "<b>Solution:</b><br>Due to inertia (Newton’s First Law), the passengers' bodies resist any change to their state of motion and tend to remain at rest. As the seat accelerates forward under the engine thrust, it pushes forward into the passengers' bodies." 
+            },
+            // Q2
+            { 
+                id: 'ans-q2a', 
+                fb: 'fb-q2a', 
+                marks: 1, 
+                keywords: [['zero resultant', 'net force is zero', 'sum of forces is zero', 'no acceleration', 'resultant force = 0', 'forces cancel', 'no net force']], 
+                sol: "<b>Solution:</b><br>Translational equilibrium means the resultant (or net) force acting on the object is equal to zero. As a result, the object does not accelerate." 
+            },
+            { 
+                id: 'ans-q2b', 
+                fb: 'fb-q2b', 
+                marks: 2, 
+                keywords: [['1046', '1050', '1045', '1045.9', '1.05', '1.05k', '1.05 kn']], 
+                sol: "<b>Solution:</b><br>For vertical forces: 2 &times; T &times; sin(35&deg;) = 1200 N<br>T = 600 / sin(35&deg;) &approx; 600 / 0.5736 &approx; 1046 N (or 1.05 kN)." 
+            },
+            { 
+                id: 'ans-q2c', 
+                fb: 'fb-q2c', 
+                marks: 1, 
+                keywords: [['cancel', 'opposite', 'horizontal equilibrium', 'no horizontal motion', 'no horizontal force', 'net horizontal force is zero', 'balance', 'static']], 
+                sol: "<b>Solution:</b><br>Since the sign is at rest horizontally (in static equilibrium), there is no horizontal acceleration. Thus, the leftward horizontal components must completely balance and equal the rightward components so the net horizontal force is zero." 
+            },
+            // Q3
+            { 
+                id: 'ans-q3a', 
+                fb: 'fb-q3a', 
+                marks: 2, 
+                keywords: [['-10.8', '10.8', '11', '10.8 kg', '10.8 n']], 
+                sol: "<b>Solution:</b><br>Let the initial direction be positive (+18 m s<sup>-1</sup>), making the rebound direction negative (-6.0 m s<sup>-1</sup>).<br>&Delta;p = m(v - u) = 0.45 kg &times; (-6.0 - 18) m s<sup>-1</sup> = 0.45 &times; (-24) = -10.8 kg m s<sup>-1</sup> (or N s). Magnitude is 10.8 N s." 
+            },
+            { 
+                id: 'ans-q3b', 
+                fb: 'fb-q3b', 
+                marks: 1, 
+                keywords: [['opposite', 'rebound', 'away', 'backward', 'reverse']], 
+                sol: "<b>Solution:</b><br>The direction of the change in momentum is opposite to the initial direction of motion (i.e., away from the goalkeeper)." 
+            },
+            { 
+                id: 'ans-q3c', 
+                fb: 'fb-q3c', 
+                marks: 1, 
+                keywords: [['third law', 'action', 'reaction', 'exerts', 'opposite force', 'equal and opposite', 'contact force', 'collision']], 
+                sol: "<b>Solution:</b><br>According to Newton's Third Law, if the goalkeeper's glove exerts a force on the ball to change its momentum, the ball must exert an equal and opposite force on the goalkeeper's glove." 
+            },
+            // Q4
+            { 
+                id: 'ans-q4a', 
+                fb: 'fb-q4a', 
+                marks: 2, 
+                keywords: [['450000', '450,000', '4.5', '4.5 x 10^5', '4.5x10^5', '4.5e5']], 
+                sol: "<b>Solution:</b><br>Rate of change of momentum = (dm/dt) &times; v = 250 kg s<sup>-1</sup> &times; 1800 m s<sup>-1</sup> = 4.5 &times; 10<sup>5</sup> kg m s<sup>-2</sup> (or N)." 
+            },
+            { 
+                id: 'ans-q4b', 
+                fb: 'fb-q4b', 
+                marks: 1, 
+                keywords: [['450000', '450,000', '4.5', '4.5 x 10^5', '4.5x10^5', '4.5e5']], 
+                sol: "<b>Solution:</b><br>According to Newton’s Second/Third Laws, the thrust acting upward on the rocket is equal to the rate of change of momentum of the exhausted gas: 4.5 &times; 10<sup>5</sup> N." 
+            },
+            { 
+                id: 'ans-q4c', 
+                fb: 'fb-q4c', 
+                marks: 1, 
+                keywords: [['thrust exceeds', 'greater than weight', 'net upward', 'thrust > weight', 'thrust is larger']], 
+                sol: "<b>Solution:</b><br>The rocket accelerates upward because the upward thrust force exceeds the downward force of gravity (the rocket's weight), creating a net upward resultant force." 
+            },
+            // Q5
+            { 
+                id: 'ans-q5a', 
+                fb: 'fb-q5a', 
+                marks: 1, 
+                keywords: [['-30800', '30800', '30,800', '31000', '3.08', '3.1 x 10^4']], 
+                sol: "<b>Solution:</b><br>&Delta;p = m(v - u) = 1400 kg &times; (0 - 22) m s<sup>-1</sup> = -30,800 kg m s<sup>-1</sup> (or N s). Magnitude is 30,800 N s." 
+            },
+            { 
+                id: 'ans-q5b', 
+                fb: 'fb-q5b', 
+                marks: 1, 
+                keywords: [['616000', '616,000', '6.16', '6.16 x 10^5', '6.16x10^5', '6.2 x 10^5', '6.2x10^5']], 
+                sol: "<b>Solution:</b><br>Average Force (F) = &Delta;p / &Delta;t = 30,800 N s / 0.050 s = 616,000 N (or 6.16 &times; 10<sup>5</sup> N)." 
+            },
+            { 
+                id: 'ans-q5c', 
+                fb: 'fb-q5c', 
+                marks: 1, 
+                keywords: [['154000', '154,000', '1.54', '1.54 x 10^5', '1.54x10^5', '1.5 x 10^5', '1.5x10^5']], 
+                sol: "<b>Solution:</b><br>Average Force (F) = &Delta;p / &Delta;t = 30,800 N s / 0.20 s = 154,000 N (or 1.54 &times; 10<sup>5</sup> N)." 
+            },
+            { 
+                id: 'ans-q5d', 
+                fb: 'fb-q5d', 
+                marks: 1, 
+                keywords: [['increases time', 'longer time', 'reduces force', 'smaller force', 'less force', 'reduces deceleration']], 
+                sol: "<b>Solution:</b><br>Crumple zones deform during a collision, which increases the impact/stopping time (&Delta;t). Since force is the rate of change of momentum (F = &Delta;p / &Delta;t), a longer collision time significantly reduces the average impact force acting on the passengers." 
+            }
+        ];
+
+        function calculateGrade(perc) {
+            if (perc < 15) return { g: "Grade U / IB Grade 1", c: "Focus on primary Newton formulas (F = ma, p = mv) and basic conversions." };
+            if (perc < 35) return { g: "Grade E / IB Grade 2", c: "Basic knowledge demonstrated. Build skill in vector components and direction signs." };
+            if (perc < 45) return { g: "Grade D / IB Grade 3", c: "Stable progression. Continue practicing two-dimensional equilibrium conditions." };
+            if (perc < 55) return { g: "Grade C / IB Grade 4", c: "Good competency. Practice momentum dynamics and rate calculations." };
+            if (perc < 65) return { g: "Grade B / IB Grade 5", c: "Strong command. Refine explanation statements using precise Newton's Third Law concepts." };
+            if (perc < 75) return { g: "Grade A / IB Grade 6", c: "Excellent work. Superior precision in mathematics and physics principles." };
+            return { g: "Grade A* / IB Grade 7", c: "Exceptional mastery. Exemplary depth, accuracy, and technical phrasing." };
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            document.body.classList.add('submitted');
+            let totalMarks = 0;
+
+            markingScheme.forEach(item => {
+                const answer = document.getElementById(item.id).value.toLowerCase();
+                const feedbackEl = document.getElementById(item.fb);
+                let earned = 0;
+                if (answer.trim().length > 1) {
+                    item.keywords.forEach(group => {
+                        if (group.some(kw => answer.includes(kw))) {
+                            earned = item.marks;
+                        }
+                    });
+                }
+                totalMarks += earned;
+                feedbackEl.innerHTML = `<p class="font-bold text-slate-800 mb-1">Mark: ${earned}/${item.marks}</p>${item.sol}`;
+                feedbackEl.classList.add(earned === item.marks ? 'border-green-200' : 'border-slate-200');
+            });
+
+            const perc = Math.round((totalMarks / 20) * 100);
+            const gradeData = calculateGrade(perc);
+            document.getElementById('score-raw').innerText = `${totalMarks}/20`;
+            document.getElementById('score-perc').innerText = `${perc}%`;
+            document.getElementById('score-grade').innerText = gradeData.g;
+            document.getElementById('grade-comment').innerText = gradeData.c;
+            const results = document.getElementById('results-card');
+            results.classList.remove('hidden');
+            setTimeout(() => {
+                results.classList.remove('scale-95', 'opacity-0');
+                results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+            document.querySelectorAll('textarea').forEach(el => el.disabled = true);
+            document.getElementById('submit-btn').classList.add('hidden');
+        }
+
+        document.getElementById('submit-btn').addEventListener('click', submitExam);
+    </script>
+</body>
+</html>
